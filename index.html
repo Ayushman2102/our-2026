@@ -30,18 +30,21 @@ iframe,.screen{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;backgrou
 @keyframes beat{15%{scale:1.14}30%{scale:1}}
 .wish{background:#fffaf2;color:#6d1224;border-radius:16px;padding:14px 20px;font:700 22px/1.35 Caveat,cursive;max-width:440px;animation:in .7s both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><main id="app"></main><dialog id="big" onclick="this.close()"><img alt=""></dialog>
+</style></head><body><button id="mute" hidden aria-label="Music on or off" style="position:fixed;top:12px;right:12px;z-index:5;width:44px;height:44px;border-radius:50%;background:#fbeedd;color:#6d1224;font-size:20px">♫</button><main id="app"></main><dialog id="big" onclick="this.close()"><img alt=""></dialog>
 <script src="config.js"></script><script>
 const C=CONFIG,app=document.getElementById('app'),opened=new Set();let timer,typer;
+const bg=new Audio(C.music||'music.mp3'),mb=document.getElementById('mute');bg.loop=true;bg.volume=.5;let muted=false,started=false;
+const play=()=>{if(started&&!muted)bg.play().then(()=>mb.hidden=false).catch(()=>{})};
+mb.onclick=()=>{muted=!muted;muted?bg.pause():play();mb.style.opacity=muted?.45:1};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
-function show(h){clearInterval(timer);clearInterval(typer);app.innerHTML=h;app.style.animation='none';app.offsetWidth;app.style.animation='';scrollTo(0,0)}
+function show(h){play();clearInterval(timer);clearInterval(typer);app.innerHTML=h;app.style.animation='none';app.offsetWidth;app.style.animation='';scrollTo(0,0)}
 const back=()=>`<button class="btn" onclick="opened.size<3?pick():done()">Back to surprises</button>`;
 function intro(){opened.clear();show(`<h1>our <em>2026</em> recap</h1><div class="disc"><div class="label">${esc(C.you)}<br>&amp; ${esc(C.them)}</div></div><p class="s">these memories make me smile</p><button class="btn" onclick="moments()">Start our recap →</button>`)}
-function moments(){show(`<h1>Our most <em>precious</em> moments</h1><div class="row">${C.moments.map(m=>`<button class="pol" onclick="zoom('${esc(m.src)}')"><img src="${esc(m.src)}" style="object-position:${m.focus||'50% 50%'}" alt="${esc(m.caption)}"><span>${esc(m.caption)}</span></button>`).join('')}</div><p class="s">Tap a photo to see it big</p><button class="btn" onclick="pick()">Next →</button>`)}
+function moments(){started=true;play();show(`<h1>Our most <em>precious</em> moments</h1><div class="row">${C.moments.map(m=>`<button class="pol" onclick="zoom('${esc(m.src)}')"><img src="${esc(m.src)}" style="object-position:${m.focus||'50% 50%'}" alt="${esc(m.caption)}"><span>${esc(m.caption)}</span></button>`).join('')}</div><p class="s">Tap a photo to see it big</p><button class="btn" onclick="pick()">Next →</button>`)}
 function zoom(s){const d=document.getElementById('big');d.firstElementChild.src=s;d.showModal()}
 const gifts=[['📷','the memories','reel'],['📼','our song','song'],['💌','a message for you','letter']];
 function pick(){show(`<h1>Pick a <em>surprise</em></h1><div class="row">${gifts.map(([i,n,f])=>`<button class="gift ${opened.has(f)?'done':''}" onclick="opened.add('${f}');${f}()"><b>${i}</b>${n}</button>`).join('')}</div><p class="s">${opened.size} of 3 opened</p>`)}
-function song(){const id=(C.youtube.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];show(`<h1>Our song of <em>2026</em></h1><div class="card">${id?`<iframe src="https://www.youtube.com/embed/${id}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<div class="screen">♫ Your song goes here</div>`}<p style="margin-top:10px">${esc(C.songName)}</p>${id?`<a style="color:inherit;font-size:14px" href="${esc(C.youtube)}" target="_blank" rel="noopener">Open on YouTube</a>`:''}</div>${back()}`)}
+function song(){const id=(C.youtube.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];show(`<h1>Our song of <em>2026</em></h1><div class="card">${id?`<iframe src="https://www.youtube.com/embed/${id}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<div class="screen">♫ Your song goes here</div>`}<p style="margin-top:10px">${esc(C.songName)}</p>${id?`<a style="color:inherit;font-size:14px" href="${esc(C.youtube)}" target="_blank" rel="noopener">Open on YouTube</a>`:''}</div>${back()}`);bg.pause()}
 function letter(){show(`<h1>Words I <em>meant</em> to say</h1><button class="env" aria-label="Open letter" onclick="readLetter()"><i>${esc(C.them[0])}</i></button><p class="s">Tap to open</p>`)}
 function readLetter(){show(`<h1>Words I <em>meant</em> to say</h1><div class="paper" id="t" onclick="clearInterval(typer);this.textContent=C.letter+'\n\n'+C.sign"></div>${back()}`);const t=document.getElementById('t'),s=C.letter+'\n\n'+C.sign;let i=0;typer=setInterval(()=>{t.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(typer)},25)}
 function reel(){show(`<h1>Moments I never want to <em>forget</em></h1><div class="card"><div class="screen" id="v">Our 2026</div></div>${back()}`);const v=document.getElementById('v');let i=0;
