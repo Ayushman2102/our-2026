@@ -7,7 +7,7 @@ const CONFIG = {
     { src: "photo2.jpg", caption: "Sunshine and stepwells" },
     { src: "photo3.jpg", caption: "My favourite surprise", focus: "75% 50%" }
   ],
-  youtube: "https://youtu.be/M5OCLifZK1w",          // e.g. "https://youtu.be/XXXXXXXXXXX"
+  youtube: "https://youtu.be/M5OCLifZK1w?t=37",          // e.g. "https://youtu.be/XXXXXXXXXXX"
   songName: "Aarzu",
   letter: "Happy New Year, my Bebu! ❤️\n\nYou made my 2026 so beautiful that I honestly couldn't have asked for a better year. You became my favourite part of almost every day, my happiness, my peace, and my home. If 2026 was this beautiful because of you, then all I wish for in 2027 is more of you, more of us, and more memories together.\n\nI don't know what 2027 has planned for us, but I know what I want it to look like. I want my 2027 to look like you. Your smile, your laughter, your silly tantrums, your hugs, your kisses, and all the little things that make you you.\n\nHere's to another year of loving you, annoying you, travelling with you, growing with you, and choosing you every single day.\n\nI hope every year of my life has a little more of you than the previous one.\n\nI love you, Bebu. Here's to us! ❤️",
   sign: "Yours, Ayushman",
