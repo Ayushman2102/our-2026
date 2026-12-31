@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Our 2026 recap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:radial-gradient(circle at 50% 30%,#9d2b3f,#4a0d1b 80%);color:#fbeedd;font-family:'Playfair Display',Georgia,serif;text-align:center;overflow-x:hidden}
+main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 18px;animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:clamp(28px,7vw,44px)}em{color:#ffb9c2}p.s{opacity:.75;font-style:italic}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{background:#fbeedd;color:#6d1224;padding:13px 30px;border-radius:40px;box-shadow:0 6px 18px #0005}
+.disc{width:min(70vw,300px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#222 4px 5px);display:grid;place-items:center;animation:spin 8s linear infinite;box-shadow:0 20px 40px #0007}
+.label{width:44%;aspect-ratio:1;border-radius:50%;background:#fbeedd;color:#6d1224;display:grid;place-content:center;font:700 24px/1.1 Caveat,cursive}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.pol{background:#fffaf2;color:#3b1a1a;padding:10px 10px 6px;width:min(62vw,240px);box-shadow:0 12px 26px #0006;rotate:-4deg;transition:.3s}
+.pol:nth-child(2){rotate:3deg}.pol:nth-child(3){rotate:-2deg}.pol:hover{scale:1.05;rotate:0deg}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.pol span{font:700 24px Caveat,cursive}
+dialog{margin:auto;border:0;background:none;max-width:94vw}dialog img{max-width:94vw;max-height:88dvh}dialog::backdrop{background:#000d}
+.gift{width:104px;padding:16px 6px;border-radius:18px;background:#ffffff14;font-size:15px}.gift b{display:block;font-size:40px;margin-bottom:8px}.gift.done{opacity:.45}
+.card{background:#7d1a2e;padding:16px;border-radius:20px;width:min(92vw,520px);box-shadow:0 18px 36px #0006}
+iframe,.screen{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#0b0607;display:grid;place-items:center}
+.screen img,.screen video{width:100%;height:100%;object-fit:contain;min-height:0}.screen{aspect-ratio:4/5;max-height:62dvh;overflow:hidden;grid-template:100%/100%}
+.env{width:240px;height:160px;background:#f1dfc0;border-radius:8px;position:relative;box-shadow:0 14px 30px #0006;overflow:hidden}
+.env:before{content:"";position:absolute;inset:0 0 40% 0;background:#e5cda6;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env i{position:absolute;left:92px;top:68px;width:56px;height:56px;border-radius:50%;background:#8c1224;font:500 24px/56px 'Playfair Display';color:#fbeedd}
+.paper{background:#f7ead0;color:#3b1a1a;width:min(92vw,440px);padding:28px 24px;text-align:left;white-space:pre-line;font:500 25px/1.45 Caveat,cursive;box-shadow:0 18px 36px #0006;min-height:340px}
+.heart{font-size:110px;color:#ff5c77;text-shadow:0 0 36px #ff7b92;animation:beat 1.2s infinite;line-height:1}
+@keyframes beat{15%{scale:1.14}30%{scale:1}}
+.wish{background:#fffaf2;color:#6d1224;border-radius:16px;padding:14px 20px;font:700 22px/1.35 Caveat,cursive;max-width:440px;animation:in .7s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main><dialog id="big" onclick="this.close()"><img alt=""></dialog>
+<script src="config.js"></script><script>
+const C=CONFIG,app=document.getElementById('app'),opened=new Set();let timer,typer;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function show(h){clearInterval(timer);clearInterval(typer);app.innerHTML=h;app.style.animation='none';app.offsetWidth;app.style.animation='';scrollTo(0,0)}
+const back=()=>`<button class="btn" onclick="opened.size<3?pick():done()">Back to surprises</button>`;
+function intro(){opened.clear();show(`<h1>our <em>2026</em> recap</h1><div class="disc"><div class="label">${esc(C.you)}<br>&amp; ${esc(C.them)}</div></div><p class="s">these memories make me smile</p><button class="btn" onclick="moments()">Start our recap →</button>`)}
+function moments(){show(`<h1>Our most <em>precious</em> moments</h1><div class="row">${C.moments.map(m=>`<button class="pol" onclick="zoom('${esc(m.src)}')"><img src="${esc(m.src)}" style="object-position:${m.focus||'50% 50%'}" alt="${esc(m.caption)}"><span>${esc(m.caption)}</span></button>`).join('')}</div><p class="s">Tap a photo to see it big</p><button class="btn" onclick="pick()">Next →</button>`)}
+function zoom(s){const d=document.getElementById('big');d.firstElementChild.src=s;d.showModal()}
+const gifts=[['📷','the memories','reel'],['📼','our song','song'],['💌','a message for you','letter']];
+function pick(){show(`<h1>Pick a <em>surprise</em></h1><div class="row">${gifts.map(([i,n,f])=>`<button class="gift ${opened.has(f)?'done':''}" onclick="opened.add('${f}');${f}()"><b>${i}</b>${n}</button>`).join('')}</div><p class="s">${opened.size} of 3 opened</p>`)}
+function song(){const id=(C.youtube.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1];show(`<h1>Our song of <em>2026</em></h1><div class="card">${id?`<iframe src="https://www.youtube.com/embed/${id}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`:`<div class="screen">♫ Your song goes here</div>`}<p style="margin-top:10px">${esc(C.songName)}</p>${id?`<a style="color:inherit;font-size:14px" href="${esc(C.youtube)}" target="_blank" rel="noopener">Open on YouTube</a>`:''}</div>${back()}`)}
+function letter(){show(`<h1>Words I <em>meant</em> to say</h1><button class="env" aria-label="Open letter" onclick="readLetter()"><i>${esc(C.them[0])}</i></button><p class="s">Tap to open</p>`)}
+function readLetter(){show(`<h1>Words I <em>meant</em> to say</h1><div class="paper" id="t" onclick="clearInterval(typer);this.textContent=C.letter+'\n\n'+C.sign"></div>${back()}`);const t=document.getElementById('t'),s=C.letter+'\n\n'+C.sign;let i=0;typer=setInterval(()=>{t.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(typer)},25)}
+function reel(){show(`<h1>Moments I never want to <em>forget</em></h1><div class="card"><div class="screen" id="v">Our 2026</div></div>${back()}`);const v=document.getElementById('v');let i=0;
+const next=()=>{if(!v.isConnected)return;const s=C.reel[i++];if(!s){v.textContent='End of roll';return}
+if(/\.(mp4|webm|mov)$/i.test(s)){v.innerHTML=`<video src="${esc(s)}" autoplay muted playsinline></video>`;const x=v.firstChild;x.onended=x.onerror=next}else{v.innerHTML=`<img src="${esc(s)}" alt="">`;timer=setTimeout(next,2600)}};timer=setTimeout(next,1200)}
+function done(){show(`<h1>You opened every <em>gift</em></h1><button class="heart" aria-label="Open wishes" onclick="wishes()">♥</button><p class="s">Tap the heart</p>`)}
+function wishes(){show(`<h1>Here's to <em>2027</em></h1><p class="s">My wishes for us</p>${C.wishes.map((w,i)=>`<div class="wish" style="animation-delay:${i*.6}s">${esc(w)}</div>`).join('')}<div>${esc(C.you)} &amp; ${esc(C.them)}</div><button class="btn" onclick="intro()">Watch again</button>`)}
+intro();
+</script></body></html>
